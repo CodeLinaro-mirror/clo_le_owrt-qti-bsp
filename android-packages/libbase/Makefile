@@ -14,17 +14,11 @@ SOURCE_DIR:= $(TOPDIR)/src/system/core/base/
 
 TARGET_CFLAGS += -DUSE_MUSL
 
-ifeq ($(CONFIG_PACKAGE_selinux-policy),y)
-LBASE_DEPENDS:= +core-include +libcutils +libselinux
-else
-LBASE_DEPENDS:= +core-include +libcutils
-endif
-
 define Package/libbase
 	SECTION:=QTI
 	CATEGORY:=QTI-PACKAGES
 	TITLE:= libbase
-	DEPENDS:= $(LBASE_DEPENDS)
+	DEPENDS:= +core-include +libcutils +libselinux
 endef
 
 define Package/libbase/description
